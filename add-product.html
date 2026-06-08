@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Sahina Beauty Hub Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f43397, #ff6b9d);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3436;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #f43397;
+            box-shadow: 0 0 0 3px rgba(244, 51, 151, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #f43397, #ff6b9d);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244, 51, 151, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .icon-selector {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .icon-option {
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 30px;
+            transition: all 0.3s;
+        }
+
+        .icon-option:hover {
+            border-color: #f43397;
+            background: #fff5fb;
+        }
+
+        .icon-option.selected {
+            border-color: #f43397;
+            background: linear-gradient(135deg, #f43397, #ff6b9d);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .price-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #636e72;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+            }
+
+            .icon-selector {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .price-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>📦 Add New Product</h1>
+            <p>Sahina Beauty Hub - Admin Panel</p>
+        </div>
+
+        <div class="form-container">
+            <div id="message" class="message"></div>
+
+            <form id="productForm" onsubmit="addProduct(event)">
+                
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label for="productName">🏷️ Product Name *</label>
+                    <input type="text" id="productName" placeholder="e.g. Matte Lipstick Set" required>
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">📂 Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Lipstick">💄 Lipstick</option>
+                        <option value="Face Care">✨ Face Care</option>
+                        <option value="Eye Makeup">👁️ Eye Makeup</option>
+                        <option value="Skincare">🌸 Skincare</option>
+                        <option value="Nail Care">💅 Nail Care</option>
+                        <option value="Makeup">🎨 Makeup</option>
+                        <option value="Hair Care">💇 Hair Care</option>
+                    </select>
+                </div>
+
+                <!-- Price -->
+                <div class="price-group">
+                    <div class="form-group">
+                        <label for="price">💰 Current Price (₹) *</label>
+                        <input type="number" id="price" placeholder="299" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="oldPrice">💸 Old Price (₹)</label>
+                        <input type="number" id="oldPrice" placeholder="599">
+                        <p class="helper-text">Optional - for discount display</p>
+                    </div>
+                </div>
+
+                <!-- Meesho Link -->
+                <div class="form-group">
+                    <label for="meeshoLink">🔗 Meesho Affiliate Link *</label>
+                    <input type="url" id="meeshoLink" placeholder="https://meesho.com/..." required>
+                    <p class="helper-text">Paste your Meesho product link here</p>
+                </div>
+
+                <!-- Product Icon -->
+                <div class="form-group">
+                    <label>🎨 Select Product Icon *</label>
+                    <div class="icon-selector">
+                        <div class="icon-option" onclick="selectIcon(this, '💄')">💄</div>
+                        <div class="icon-option" onclick="selectIcon(this, '✨')">✨</div>
+                        <div class="icon-option" onclick="selectIcon(this, '👁️')">👁️</div>
+                        <div class="icon-option" onclick="selectIcon(this, '🌸')">🌸</div>
+                        <div class="icon-option" onclick="selectIcon(this, '💅')">💅</div>
+                        <div class="icon-option" onclick="selectIcon(this, '🎨')">🎨</div>
+                        <div class="icon-option" onclick="selectIcon(this, '💇')">💇</div>
+                        <div class="icon-option" onclick="selectIcon(this, '🧴')">🧴</div>
+                        <div class="icon-option" onclick="selectIcon(this, '💋')">💋</div>
+                        <div class="icon-option" onclick="selectIcon(this, '🌺')">🌺</div>
+                        <div class="icon-option" onclick="selectIcon(this, '🧖')">🧖</div>
+                        <div class="icon-option" onclick="selectIcon(this, '💆')">💆</div>
+                    </div>
+                    <input type="hidden" id="selectedIcon" value="💄" required>
+                </div>
+
+                <!-- Rating -->
+                <div class="form-group">
+                    <label for="rating">⭐ Rating (Optional)</label>
+                    <input type="text" id="rating" placeholder="⭐⭐⭐⭐⭐ 4.8 (5.2k)" value="⭐⭐⭐⭐⭐ 4.8">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    ➕ Add Product to Website
+                </button>
+
+            </form>
+
+            <div class="back-link">
+                <a href="index.html">← Back to Website</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Google Sheets Configuration
+        const SHEET_ID = 'YOUR_GOOGLE_SHEET_ID';  // আগে থেকে Sheet ID
+        const SHEET_NAME = 'Products';
+        const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL'; // পরে দেব
+
+        let selectedIconValue = '💄';
+
+        // Icon selection
+        function selectIcon(element, icon) {
+            document.querySelectorAll('.icon-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedIconValue = icon;
+            document.getElementById('selectedIcon').value = icon;
+        }
+
+        // Set default icon as selected
+        document.querySelector('.icon-option').classList.add('selected');
+
+        // Show message
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Add product
+        async function addProduct(event) {
+            event.preventDefault();
+
+            // Get form values
+            const productData = {
+                name: document.getElementById('productName').value,
+                category: document.getElementById('category').value,
+                price: document.getElementById('price').value,
+                oldPrice: document.getElementById('oldPrice').value || '',
+                link: document.getElementById('meeshoLink').value,
+                icon: selectedIconValue,
+                rating: document.getElementById('rating').value
+            };
+
+            try {
+                // Send to Google Sheets via Google Apps Script
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(productData)
+                });
+
+                showMessage('✅ Product added successfully! Check your website.', 'success');
+                
+                // Reset form
+                document.getElementById('productForm').reset();
+                document.querySelectorAll('.icon-option').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                document.querySelector('.icon-option').classList.add('selected');
+                selectedIconValue = '💄';
+
+                // Redirect after 2 seconds
+                setTimeout(() => {
+                    if(confirm('Product added! Want to add another product?')) {
+                        // Stay on page
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('⚠️ Error adding product. Please try again.', 'error');
+            }
+        }
+
+        // Prevent form submit on Enter in text fields
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if(e.key === 'Enter' && e.target.type !== 'submit') {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
